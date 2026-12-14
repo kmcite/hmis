@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hmis/business/configuration_cubit.dart';
+import 'package:hmis/domain/repositories/app_settings_store.dart';
+import 'package:hmis/domain/repositories/patients_repository.dart';
 import 'package:hmis/utils/dependencies_scope.dart';
 import 'package:hmis/ui/home/home_screen.dart';
 import 'package:hmis/ui/shared/theme/hmis_theme.dart';
@@ -9,11 +11,12 @@ import 'package:shared_database/shared_database.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final database = await SharedDatabase.open();
+  await SharedDatabase.open();
+  await SharedDatabase.ensureCollection(PatientsRepository.collectionName);
+  await SharedDatabase.ensureCollection(AppSettingsStore.collectionName);
   runApp(
-    DependenciesScope(
-      database: database,
-      child: const Application(),
+    const DependenciesScope(
+      child: Application(),
     ),
   );
 }

@@ -19,5 +19,6 @@
     "lib/ui/theme",
     "lib/ui/widgets",
     "lib/ui/liquid"
-  ]
+  ],
+  "cmake.sourceDirectory": "C:/Users/Adn/Desktop/projects/hmis/windows"
 }

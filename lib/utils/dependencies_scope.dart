@@ -10,7 +10,6 @@ import 'package:hmis/business/new_chit_cubit.dart';
 import 'package:hmis/business/sheet_cubit.dart';
 import 'package:hmis/domain/repositories/app_settings_store.dart';
 import 'package:hmis/domain/repositories/patients_repository.dart';
-import 'package:shared_database/shared_database.dart';
 
 /// Composition root — wires layers top-down:
 ///
@@ -20,23 +19,20 @@ import 'package:shared_database/shared_database.dart';
 class DependenciesScope extends StatelessWidget {
   const DependenciesScope({
     super.key,
-    required this.database,
     required this.child,
   });
 
-  final SharedDatabase database;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider<SharedDatabase>.value(value: database),
         RepositoryProvider<AppSettingsStore>(
-          create: (_) => AppSettingsStore(database),
+          create: (_) => AppSettingsStore(),
         ),
         RepositoryProvider<PatientsRepository>(
-          create: (_) => PatientsRepository(database),
+          create: (_) => PatientsRepository(),
           dispose: (repo) => repo.dispose(),
         ),
       ],

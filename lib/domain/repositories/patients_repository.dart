@@ -14,9 +14,7 @@ typedef Page<T> = ({List<T> items, int total});
 /// and refreshed through [SharedDatabase.watchCollection], so writes from
 /// sibling apps surface via [revisions] like local mutations do.
 class PatientsRepository {
-  PatientsRepository(this._db);
-
-  final SharedDatabase _db;
+  PatientsRepository();
 
   static const collectionName = 'patients';
 
@@ -46,10 +44,10 @@ class PatientsRepository {
       _loading ??= _load().whenComplete(() => _loading = null);
 
   Future<void> _load() async {
-    await _db.ensure(collectionName);
-    final records = await _db.all(collectionName);
+    await SharedDatabase.ensureCollection(collectionName);
+    final records = await SharedDatabase.getAll(collectionName);
     _applyRecords(records);
-    _watchSub ??= _db
+    _watchSub ??= SharedDatabase
         .watchCollection(collectionName)
         .listen(_onSharedUpdate, onError: (_) {});
   }
@@ -171,7 +169,7 @@ class PatientsRepository {
     final stored = patient.normalizedForSave();
     final id = localClientId();
     final created = stored.copyWith(id: id);
-    await _db.put(
+    await SharedDatabase.put(
       collectionName,
       Patient.toData(created),
       id: id,
@@ -188,7 +186,7 @@ class PatientsRepository {
       throw StateError('save() needs a stored patient; use add() for new rows');
     }
     final stored = patient.normalizedForSave().copyWith(id: patient.id);
-    await _db.patch(collectionName, patient.id, Patient.toData(stored));
+    await SharedDatabase.patch(collectionName, patient.id, Patient.toData(stored));
     _patients[patient.id] = stored;
     _bump();
     return stored;
@@ -197,7 +195,7 @@ class PatientsRepository {
   Future<void> remove(String id) async {
     await _ensureLoaded();
     if (_patients.remove(id) == null) return;
-    await _db.drop(collectionName, id);
+    await SharedDatabase.removeById(collectionName, id);
     _bump();
   }
 

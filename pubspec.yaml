@@ -1,7 +1,7 @@
 name: hmis
 description: A new Flutter project.
 publish_to: "none"
-version: 0.1.11
+version: 0.1.12
 
 environment:
   sdk: ^3.13.0
@@ -14,7 +14,7 @@ dependencies:
   flutter_bloc: ^9.1.1
   equatable: ^3.0.0
   shared_database:
-    path: C://Users//Adn//Desktop//next_generation//shared_database
+    path: ../../next_generation/shared_database
 
 dev_dependencies:
   flutter_test:
